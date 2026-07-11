@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup — Count4Climate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Count4<span>Climate</span></a>
+  <button class="burger" onclick="toggleMenu()">☰</button>
+  <ul id="menu">
+    <li><a href="esg.html">ESG</a></li>
+    <li><a href="fordele.html">Fordele</a></li>
+    <li><a href="kom-med.html">Sådan kommer du med</a></li>
+    <li><a href="index.html#partnere">Partnere</a></li>
+    <li><a href="about.html">Om C4C &amp; Eden</a></li>
+    <li><a href="login.html" id="navLogin">Log ind</a></li>
+    <li><a class="cta" href="signup.html">Signup</a></li>
+  </ul>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Opret bruger</h1>
+    <p class="sub">Bliv en del af Danmarks erhvervsfællesskab for klimahandling.</p>
+    <form onsubmit="event.preventDefault(); c4cLogin(document.getElementById('suName').value, document.getElementById('suEmail').value, document.getElementById('suCompany').value)">
+      <div><label>Navn</label><input type="text" id="suName" required placeholder="Dit navn"></div>
+      <div><label>Email</label><input type="email" id="suEmail" required placeholder="din@virksomhed.dk"></div>
+      <div><label>Virksomhed</label><input type="text" id="suCompany" required placeholder="Virksomhedens navn"></div>
+      <div><label>Password</label><input type="password" id="suPass" required placeholder="Vælg et password"></div>
+      <label class="check"><input type="checkbox" checked> <span><b>Yes!</b> — Jeg ønsker at få regelmæssige informationer om Count4Climate 💚</span></label>
+      <button type="submit">Signup</button>
+    </form>
+    <div class="links">
+      <span>Har du allerede en bruger? <a href="login.html">Log ind</a></span>
+    </div>
+    <div class="demo-hint">🔧 Demo-signup: kontoen oprettes kun lokalt i din browser og åbner et eksempel-dashboard.</div>
+  </div>
+</div>
+
+</body>
+</html>

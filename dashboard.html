@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dit dashboard — Count4Climate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Count4<span>Climate</span></a>
+  <button class="burger" onclick="toggleMenu()">☰</button>
+  <ul id="menu">
+    <li><a href="esg.html">ESG</a></li>
+    <li><a href="fordele.html">Fordele</a></li>
+    <li><a href="kom-med.html">Sådan kommer du med</a></li>
+    <li><a href="about.html">Om C4C &amp; Eden</a></li>
+    <li><a href="dashboard.html" class="active">Mit dashboard</a></li>
+    <li><a class="cta" href="#" onclick="c4cLogout();return false">Log ud</a></li>
+  </ul>
+</nav>
+
+<main class="dash">
+  <div class="dash-head">
+    <div>
+      <span class="kicker">Se dine træer</span>
+      <h1 id="dashCompany">—</h1>
+      <div class="plan">Abonnement: <b>250 træer/md</b> · Medlem siden marts 2025 · <span id="dashUser"></span></div>
+    </div>
+    <a class="btn-ghost" href="#" onclick="c4cLogout();return false">Log ud</a>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k-label">🌱 Plantede træer</div>
+      <div class="k-num" id="kpiTrees">0</div>
+      <div class="k-sub">+250 denne måned</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">☁️ CO₂ kompenseret</div>
+      <div class="k-num" id="kpiCo2">0</div>
+      <div class="k-sub">ton i alt</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">🌊 Kystsikring</div>
+      <div class="k-num" id="kpiCoast">0</div>
+      <div class="k-sub">m² skabt</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">🎯 Verdensmål</div>
+      <div class="k-num">11<span style="font-size:1.2rem;color:var(--ink-soft)">/17</span></div>
+      <div class="k-sub">understøttede FN-mål</div>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <div class="panel">
+      <h2>Plantede træer pr. måned</h2>
+      <div class="chart-wrap" id="chart"></div>
+    </div>
+    <div class="panel">
+      <h2>Månedlige klimarapporter</h2>
+      <ul class="report-list" id="reports"></ul>
+    </div>
+  </div>
+
+  <div class="cert">
+    <div>
+      <span class="badge">Eden Platinum Standard</span>
+      <h2>Dit ESG-certifikat</h2>
+      <p>Opdateret månedligt. Dokumentation klar til bæredygtighedsrapportering — del det med kunder, investorer og samarbejdspartnere.</p>
+    </div>
+    <a class="btn-lime" href="#" onclick="alert('Demo: Certifikatet genereres som PDF i produktion.');return false">Download certifikat (PDF)</a>
+  </div>
+
+  <div class="panel" style="margin-top:24px">
+    <h2>Din træ-tæller til hjemmesiden</h2>
+    <p style="font-size:.9rem;color:var(--ink-soft)">Indsæt denne kode på jeres hjemmeside for at vise jeres live træ- og CO₂-tæller:</p>
+    <div class="embed-code">&lt;script src="https://count4climate.com/widget.js"
+        data-company="DIN-VIRKSOMHEDS-ID"&gt;&lt;/script&gt;</div>
+  </div>
+
+  <p style="font-size:.78rem;color:var(--ink-soft);margin-top:26px;text-align:center">🔧 Demo-dashboard med eksempeldata — kobles til live data i produktion.</p>
+</main>
+
+<script>
+/* Require demo login */
+const user = c4cUser();
+if (!user) { location.href = 'login.html'; }
+else {
+  document.getElementById('dashCompany').textContent = user.company || 'Luups ApS';
+  document.getElementById('dashUser').textContent = user.email || '';
+}
+
+/* Demo data */
+const TOTAL_TREES = 2500;
+countUp(document.getElementById('kpiTrees'), TOTAL_TREES, { dur: 1400 });
+countUp(document.getElementById('kpiCo2'), TOTAL_TREES * 95 / 1000, { dur: 1400, decimals: 1 });
+countUp(document.getElementById('kpiCoast'), Math.round(TOTAL_TREES * 4.75), { dur: 1400 });
+
+/* Monthly bar chart (SVG, no dependencies) */
+const months = ['Aug','Sep','Okt','Nov','Dec','Jan','Feb','Mar','Apr','Maj','Jun','Jul'];
+const values = [120, 150, 150, 180, 200, 220, 220, 250, 250, 250, 260, 250];
+const W = 560, H = 260, PAD = 34, max = Math.max(...values);
+const bw = (W - PAD * 2) / values.length;
+let bars = '';
+values.forEach((v, i) => {
+  const h = (v / max) * (H - PAD * 2);
+  const x = PAD + i * bw + bw * 0.15;
+  const y = H - PAD - h;
+  bars += '<rect x="' + x + '" y="' + y + '" width="' + (bw * 0.7) + '" height="' + h + '" rx="5" fill="' + (i === values.length - 1 ? '#e07a5f' : '#4a7c59') + '">' +
+          '<animate attributeName="height" from="0" to="' + h + '" dur="0.8s" fill="freeze"/>' +
+          '<animate attributeName="y" from="' + (H - PAD) + '" to="' + y + '" dur="0.8s" fill="freeze"/></rect>' +
+          '<text x="' + (PAD + i * bw + bw / 2) + '" y="' + (H - PAD + 16) + '" text-anchor="middle" font-size="10" fill="#66756b">' + months[i] + '</text>' +
+          '<text x="' + (PAD + i * bw + bw / 2) + '" y="' + (y - 6) + '" text-anchor="middle" font-size="9" fill="#1e4d3b" font-weight="700">' + v + '</text>';
+});
+document.getElementById('chart').innerHTML =
+  '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">' +
+  '<line x1="' + PAD + '" y1="' + (H - PAD) + '" x2="' + (W - PAD) + '" y2="' + (H - PAD) + '" stroke="#e8ece6" stroke-width="2"/>' + bars + '</svg>';
+
+/* Reports list */
+const reps = ['Juli 2026','Juni 2026','Maj 2026','April 2026','Marts 2026','Februar 2026'];
+document.getElementById('reports').innerHTML = reps.map(r =>
+  '<li><span>📄 Klimarapport — ' + r + '</span><a class="dl" href="#" onclick="alert(\'Demo: Rapporten genereres som PDF i produktion.\');return false">Download</a></li>'
+).join('');
+</script>
+</body>
+</html>

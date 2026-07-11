@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log ind — Count4Climate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Count4<span>Climate</span></a>
+  <button class="burger" onclick="toggleMenu()">☰</button>
+  <ul id="menu">
+    <li><a href="esg.html">ESG</a></li>
+    <li><a href="fordele.html">Fordele</a></li>
+    <li><a href="kom-med.html">Sådan kommer du med</a></li>
+    <li><a href="index.html#partnere">Partnere</a></li>
+    <li><a href="about.html">Om C4C &amp; Eden</a></li>
+    <li><a href="login.html" id="navLogin" class="active">Log ind</a></li>
+    <li><a class="cta" href="signup.html">Signup</a></li>
+  </ul>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Se dine træer 🌱</h1>
+    <p class="sub">Log ind for at følge din virksomheds klimaindsats i realtid.</p>
+    <form onsubmit="event.preventDefault(); c4cLogin(document.getElementById('liName').value || 'Demo Bruger', document.getElementById('liEmail').value, document.getElementById('liCompany').value)">
+      <div><label>Email</label><input type="email" id="liEmail" required placeholder="din@virksomhed.dk"></div>
+      <div><label>Password</label><input type="password" id="liPass" required placeholder="••••••••"></div>
+      <div><label>Virksomhed (valgfri i demo)</label><input type="text" id="liCompany" placeholder="F.eks. Luups ApS"></div>
+      <input type="hidden" id="liName" value="">
+      <button type="submit">Log ind</button>
+    </form>
+    <div class="links">
+      <span>Har du endnu ikke en konto? <a href="signup.html">Opret bruger</a></span>
+      <span>Glemt dit password? <a href="#" onclick="alert('Demo: Password-reset kobles til backend i produktion.');return false">Reset password</a></span>
+    </div>
+    <div class="demo-hint">🔧 Demo-login: alle logins accepteres og åbner et eksempel-dashboard. I produktion kobles dette til rigtig brugerstyring.</div>
+  </div>
+</div>
+
+</body>
+</html>

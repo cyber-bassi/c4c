@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Count4Climate — Danmarks effektive bæredygtighedsprogram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400..800;1,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">Count4<span>Climate</span></a>
+  <button class="burger" onclick="toggleMenu()">☰</button>
+  <ul id="menu">
+    <li><a href="esg.html">ESG</a></li>
+    <li><a href="fordele.html">Fordele</a></li>
+    <li><a href="kom-med.html">Sådan kommer du med</a></li>
+    <li><a href="index.html#partnere">Partnere</a></li>
+    <li><a href="about.html">Om C4C &amp; Eden</a></li>
+    <li><a href="login.html" id="navLogin">Log ind</a></li>
+    <li><a class="cta" href="signup.html">Signup</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Count4Climate</h1>
+      <p class="tagline">Danmarks effektive bæredygtighedsprogram — sammen tæller vi til træ.</p>
+      <span class="sdg">🌍 Understøtter 11 af FN's 17 Verdensmål</span><br>
+      <a class="btn-main" href="signup.html">Bliv en del af fællesskabet</a>
+    </div>
+
+    <div class="counter-card" id="counterCard">
+      <div class="label"><span class="live-dot"></span> Live fra fællesskabet</div>
+      <h2>Sammen <em>tæller</em> vi til træ</h2>
+      <div class="client-name" id="clientNames"></div>
+      <div class="circles">
+        <div class="circle circle-trees">
+          <div class="num" id="treeNum">+0</div>
+          <div class="unit">plantede<br>mangrovetræer</div>
+        </div>
+        <div class="circle circle-co2">
+          <div class="num co2" id="co2Num">−0</div>
+          <div class="unit">ton CO₂<br>kompenseret</div>
+        </div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</header>
+
+<!-- CO2 CALCULATOR -->
+<section id="beregner">
+  <div class="wrap reveal">
+    <span class="kicker">CO₂ Beregner</span>
+    <h2 class="title">Hvad kan din virksomhed kompensere?</h2>
+    <div class="calc">
+      <div>
+        <p>Vælg antal træer — eller træk i slideren — og se prisen og CO₂-effekten med det samme.</p>
+        <div class="choices" id="treeChoices">
+          <button data-v="100">100</button>
+          <button data-v="200">200</button>
+          <button data-v="300" class="sel">300</button>
+          <button data-v="500">500</button>
+        </div>
+        <input type="range" id="treeRange" min="10" max="5000" step="10" value="300">
+        <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--ink-soft)"><span>10 træer</span><span>5.000 træer</span></div>
+      </div>
+      <div class="calc-out">
+        <div class="row"><span>🌱 Træer</span><b id="calcTrees">300</b></div>
+        <div class="row"><span>💰 Pris</span><b id="calcPrice">3.000 kr</b></div>
+        <div class="row"><span>☁️ CO₂ absorberet</span><b id="calcCo2">28,5 ton</b></div>
+        <div class="row"><span>🌊 Kystsikring</span><b id="calcCoast">1.425 m²</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO + VIDEO -->
+<section class="manifesto">
+  <div class="wrap reveal">
+    <div>
+      <span class="kicker" style="color:var(--lime)">Kom nu i gang!!!</span>
+      <h2 class="title" style="color:#fff">🌿 Det var det, vi havde lyst til at råbe.</h2>
+      <p>Efter utallige klimatopmøder. Efter endeløse diskussioner. Efter alt for mange tomme løfter.</p>
+      <p>Men i stedet for at råbe skabte vi Count4Climate. Et fællesskab for de virksomheder, der forstår deres ansvar over for de mål, verden har sat.</p>
+      <p>Til gengæld har vi gjort det effektivt og forretningsmæssigt attraktivt, og vi belønner dem, der handler i stedet for bare at snakke om det.</p>
+    </div>
+    <video controls preload="metadata" poster="https://count4climate.com/static/image/c4cG2.png">
+      <source src="https://count4climate.com/static/video/Vig_Festival_Case_website_ny_05.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
+<!-- SUPERKRAFT / FORDELE / DERFOR / KOM MED -->
+<section>
+  <div class="wrap reveal">
+    <span class="kicker">Naturens egen superkraft</span>
+    <h2 class="title">Mangrovetræet. Enkelt, effektivt og målbart.</h2>
+    <p style="max-width:70ch;color:var(--ink-soft)">Direkte fra beslutning til handling. Glem konsulenter. Glem bureaukrati. Glem undskyldninger. Vi har skabt den direkte vej fra din virksomhed til konkret handling i Madagaskar og Mozambique.</p>
+
+    <div class="impact reveal">
+      <div><div class="n">1</div><div class="d">nyt mangrovetræ plantes pr. 10 kr</div></div>
+      <div><div class="n">4,75</div><div class="d">m² kystsikring skabes pr. 10 kr</div></div>
+      <div><div class="n">95</div><div class="d">kg CO₂ absorberes pr. 10 kr</div></div>
+    </div>
+
+    <div class="grid4">
+      <div class="card reveal">
+        <div class="icon">🌳</div>
+        <h3>Naturens superkraft</h3>
+        <ul>
+          <li>Absorberer 4–5× mere CO₂ end regnskoven</li>
+          <li>Skaber naturlig kystsikring</li>
+          <li>Opbygger bæredygtige lokalsamfund</li>
+          <li>Beskytter vitale økosystemer</li>
+        </ul>
+        <a href="esg.html">Læs mere →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon">📊</div>
+        <h3>Din virksomhed får</h3>
+        <ul>
+          <li>Digital træ- og CO₂-tæller til din hjemmeside</li>
+          <li>ESG-dokumentation til bæredygtighedsrapportering</li>
+          <li>Understøttelse af 11 af FN's 17 verdensmål</li>
+          <li>Månedlige klimarapporter</li>
+          <li>Professionelt marketingmateriale</li>
+          <li>Medlemskab af Danmarks erhvervsfællesskab for klimahandling</li>
+        </ul>
+        <a href="fordele.html">Læs mere →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🇩🇰</div>
+        <h3>Derfor Count4Climate</h3>
+        <ul>
+          <li>Dansk udviklet program</li>
+          <li>Skabt til danske virksomheders behov</li>
+          <li>Minimale administrationsomkostninger</li>
+          <li>100% digital dokumentation</li>
+          <li>Platin Valideret partner</li>
+          <li>Konkrete, målbare resultater</li>
+        </ul>
+        <a href="about.html">Læs mere →</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🤝</div>
+        <h3>Sådan kommer du med</h3>
+        <ul>
+          <li>Skræddersyet abonnement til din virksomhed</li>
+          <li>Baseret på abonnement, antal fakturaer eller kunder</li>
+          <li>Andre relevante kreative forslag</li>
+          <li>Alt tæller — store som små bidrag gør en forskel</li>
+        </ul>
+        <a href="kom-med.html">Læs mere →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section style="background:var(--white)">
+  <div class="wrap reveal">
+    <span class="kicker">Vores projekter</span>
+    <h2 class="title">Virksomheder der handler — ikke bare snakker</h2>
+    <div class="projects">
+      <div class="proj reveal"><div class="img"><img src="https://count4climate.com/static/image/kunder/Lyngby%20Boldklub1.jpg" alt="Lyngby Boldklub"></div><div class="body"><h3>Lyngby Boldklub</h3><p>I sæsonen 2023/2024 har Lyngby Boldklub taget endnu et skridt mod en bæredygtig fremtid ved at kompensere for CO2-udledningen fra øl og pølser på stadion samt menuen i partner-loungen.</p></div></div>
+      <div class="proj reveal"><div class="img"><img src="https://count4climate.com/static/image/nyhed2.png" alt="Aalborg Cityforening"></div><div class="body"><h3>Stort samarbejde</h3><p>Aalborg Cityforening samler byens detailhandel i et netværk, der giver klimaet en hjælpende hånd — en foregangsby, hvor der ikke bare tales om klimaet, men handles aktivt. <a href="https://count4climate.com/blog/aalborg-city">Læs mere</a></p></div></div>
+      <div class="proj reveal"><div class="img"><img src="https://count4climate.com/static/image/kunder/meat.png" alt="Restaurant Meats"></div><div class="body"><h3>Restaurant Meats</h3><p>"Da vi kom i kontakt med Count4Climate, blev vi inspirerede til at tage ansvar for vores klimaaftryk ved at plante træer. Vi har store forventninger til, hvad dette tiltag kan føre til."</p></div></div>
+      <div class="proj reveal"><div class="img"><img src="https://count4climate.com/static/image/nyhed3.png" alt="Vig Festival"></div><div class="body"><h3>Vig Festival</h3><p>Genbrugelige krus og kander, egen vaskecontainer og markant forbedret affaldssortering på festivalpladsen — en intensiveret indsats for at reducere festivalens klimaaftryk.</p></div></div>
+      <div class="proj reveal"><div class="img"><img src="https://count4climate.com/static/image/kunder/Eldon-logo.png" alt="Eldon Biologicals"></div><div class="body"><h3>Eldon Biologicals A/S</h3><p>"Vi mener, det er vigtigt at tænke langsigtet — ikke kun for vores egen skyld, men for vores børn og børnebørn. At plante træer føles som det helt rigtige valg for os."</p></div></div>
+      <div class="proj reveal"><div class="img"><img src="https://count4climate.com/static/image/kunder/s3067.png" alt="Copenhagen Distillery"></div><div class="body"><h3>Copenhagen Distillery</h3><p>"Vi tror på, at det er muligt at have det sjovt, samtidig med at vi passer på planeten. Derfor kompenserer vi for CO2-udledningen fra vores drikkevaresalg i baren."</p></div></div>
+      <div class="proj reveal"><div class="img"><img src="https://count4climate.com/static/image/kunder/skive-festival-logo.png" alt="Skive Festival"></div><div class="body"><h3>Skive Festival</h3><p>"Ved at investere i træer bidrager vi aktivt til at reducere CO2-udledningen. Vi er stolte af at tage ansvar for vores klimaaftryk og arbejde for en mere bæredygtig verden."</p></div></div>
+      <div class="proj reveal"><div class="img"><img src="https://count4climate.com/static/image/kunder/gastro13logo.png" alt="Gastro13"></div><div class="body"><h3>Gastro13</h3><p>Samarbejdet giver Gastro13's kunder mulighed for at klimakompensere deres frokostordning — en enkel og effektiv måde at mindske klimaaftrykket på.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners" id="partnere">
+  <div class="wrap reveal">
+    <span class="kicker">Partnere</span>
+    <h2 class="title">Vi samarbejder med</h2>
+  </div>
+  <div class="marquee reveal">
+    <div class="marquee-track" id="marqueeTrack">
+      <a href="https://aalborgcity.dk/"><img src="https://count4climate.com/static/image/kunder/AalborgCityLogo_132x141.png.webp" alt="Aalborg City"></a>
+      <a href="https://eldoncard.com/"><img src="https://count4climate.com/static/image/kunder/Eldon-logo.png" alt="Eldon"></a>
+      <a href="https://wopla.dk/"><img src="https://count4climate.com/static/image/kunder/wopla.png" alt="Wopla"></a>
+      <a href="https://www.nooncph.dk/"><img src="https://count4climate.com/static/image/kunder/noonlogo.svg" alt="Noon"></a>
+      <a href="https://gastro13.dk/"><img src="https://count4climate.com/static/image/kunder/gastro13logo.png" alt="Gastro13"></a>
+      <a href="https://lyngby-boldklub.dk/"><img src="https://count4climate.com/static/image/kunder/Lyngby%20Boldklub1.jpg" alt="Lyngby Boldklub"></a>
+      <a href="https://restaurantmeat.dk/"><img src="https://count4climate.com/static/image/kunder/meat.png" alt="Restaurant Meats"></a>
+      <a href="https://www.copenhagendistillery.com/"><img src="https://count4climate.com/static/image/kunder/s3067.png" alt="Copenhagen Distillery"></a>
+      <a href="https://skivefestival.dk/"><img src="https://count4climate.com/static/image/kunder/skive-festival-logo.png" alt="Skive Festival"></a>
+      <a href="https://vigfestival.dk/"><img src="https://count4climate.com/static/image/kunder/Vig-Festival.png" alt="Vig Festival"></a>
+      <a href="https://vega.dk/"><img src="https://count4climate.com/static/image/kunder/vega_logo_jpg_sort_bg.jpg" alt="Vega"></a>
+      <a href="https://frokostfirmaet.dk/"><img src="https://count4climate.com/static/image/kunder/frokostfirmaet.png" alt="Frokostfirmaet"></a>
+      <a href="https://lagersalg.com/"><img src="https://count4climate.com/static/image/lagersalgLogo.png" alt="Lagersalg"></a>
+      <a href="https://reelclothing.dk/"><img src="https://count4climate.com/static/image/Logogr%C3%B8n.png" alt="Reel Clothing"></a>
+      <a href="https://dinbilpartner.dk/"><img src="https://count4climate.com/static/image/DinBilpartner1.svg" alt="Din Bilpartner"></a>
+      <a href="https://nikolajstorm.com/"><img src="https://count4climate.com/static/image/Nikolaistorm.png.png" alt="Nikolaj Storm"></a>
+      <a href="https://burd.dk/"><img src="https://count4climate.com/static/image/Burd_delivery.svg" alt="Burd Delivery"></a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP TEASER -->
+<section class="signup">
+  <div class="wrap reveal">
+    <div>
+      <span class="kicker" style="color:var(--lime)">WOW! CO₂</span>
+      <h2 class="title" style="color:#fff">Bliv en del af netværket</h2>
+      <p style="color:#c6dccf">Tilmeld dig her med din e-mail, så hjælper vi din virksomhed med at blive en del af netværket.</p>
+    </div>
+    <form onsubmit="event.preventDefault();this.innerHTML='<h3 style=\'color:var(--lime);text-align:center;padding:40px 0\'>🌱 Tak! Vi kontakter dig snarest.</h3>'">
+      <div><label>Navn</label><input type="text" required placeholder="Dit navn"></div>
+      <div><label>Email</label><input type="email" required placeholder="din@virksomhed.dk"></div>
+      <div><label>Virksomhed</label><input type="text" required placeholder="Virksomhedens navn"></div>
+      <label class="check"><input type="checkbox" checked> <span><b>Yes!</b> — Jeg ønsker at få regelmæssige informationer om Count4Climate 💚</span></label>
+      <label class="check"><input type="checkbox" checked> <span><b>Count4Climate</b> må gerne kontakte mig</span></label>
+      <button type="submit">Skriv dig op</button>
+    </form>
+  </div>
+</section>
+
+<!-- CHANT -->
+<section class="chant">
+  <div class="wrap reveal">
+    <h2>En, to,<br><span class="now">— nu!</span></h2>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Count4Climate</h4>
+      <p style="font-size:.9rem">Powered by EatCO2</p>
+      <p style="font-size:.85rem;margin-top:14px;max-width:36ch">Danmarks effektive bæredygtighedsprogram, der understøtter 11 af FN's 17 Verdensmål.</p>
+    </div>
+    <div>
+      <h5>Menu</h5>
+      <ul>
+        <li><a href="index.html">Forside</a></li>
+        <li><a href="about.html">Om C4C</a></li>
+        <li><a href="esg.html">ESG</a></li>
+        <li><a href="handelsbetingelser.html">Handelsbetingelser</a></li>
+        <li><a href="https://eatco2.com/">Partners</a></li>
+        <li><a href="privatlivspolitik.html">Privatlivspolitik</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact Us</h5>
+      <ul>
+        <li>Tel: 40 45 55 22</li>
+        <li>Email: hej@eatco2.com</li>
+        <li>Flæsketorvet 68.1</li>
+        <li>1711 Copenhagen</li>
+        <li>CVR: 38 65 99 28</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bottom">
+    <span><a href="https://eatco2.com/"><b>EATCO2</b></a> Trademark © 2024 by EATCO2 ApS.</span>
+    <span>Demo remake · Ikke i produktion</span>
+  </div>
+</footer>
+
+<script>
+/* Rotating client counter — animated feedback so it's obvious clients change */
+const clients = [
+  { name: "Eldon Biologicals A/S", trees: 10000 },
+  { name: "Luups ApS",             trees: 2500  },
+  { name: "Lyngby Boldklub",       trees: 5200  },
+  { name: "Vig Festival",          trees: 8400  },
+  { name: "Copenhagen Distillery", trees: 3100  },
+  { name: "Skive Festival",        trees: 6300  },
+  { name: "Gastro13",              trees: 1800  },
+  { name: "Restaurant Meats",      trees: 1200  }
+]; // Demo tal — kobles til live data i produktion. 1 træ = 95 kg CO₂.
+
+const ROTATE_MS = 5000;
+const namesEl = document.getElementById('clientNames');
+const dotsEl  = document.getElementById('dots');
+const treeEl  = document.getElementById('treeNum');
+const co2El   = document.getElementById('co2Num');
+const fillEl  = document.getElementById('progressFill');
+
+clients.forEach((c, i) => {
+  const n = document.createElement('div');
+  n.className = 'name'; n.textContent = c.name;
+  namesEl.appendChild(n);
+  const d = document.createElement('button');
+  d.setAttribute('aria-label', c.name);
+  d.onclick = () => show(i, true);
+  dotsEl.appendChild(d);
+});
+
+const nameNodes = namesEl.children, dotNodes = dotsEl.children;
+let current = -1, timer = null, raf = null;
+
+function show(i, manual){
+  if (i === current) return;
+  current = i;
+  [...nameNodes].forEach((n, j) => n.classList.toggle('active', j === i));
+  [...dotNodes].forEach((d, j) => d.classList.toggle('active', j === i));
+  const c = clients[i];
+  countUp(treeEl, c.trees, { prefix: '+' });
+  countUp(co2El, c.trees * 95 / 1000, { prefix: '−', decimals: 1 });
+  restartProgress();
+  if (manual) resetTimer();
+}
+
+function restartProgress(){
+  if (raf) cancelAnimationFrame(raf);
+  const start = performance.now();
+  function tick(t){
+    const p = Math.min((t - start) / ROTATE_MS, 1);
+    fillEl.style.width = (p * 100) + '%';
+    if (p < 1) raf = requestAnimationFrame(tick);
+  }
+  raf = requestAnimationFrame(tick);
+}
+
+function next(){ show((current + 1) % clients.length); }
+function resetTimer(){ clearInterval(timer); timer = setInterval(next, ROTATE_MS); }
+
+const card = document.getElementById('counterCard');
+card.addEventListener('mouseenter', () => { clearInterval(timer); if (raf) cancelAnimationFrame(raf); fillEl.style.width = '100%'; });
+card.addEventListener('mouseleave', () => { restartProgress(); resetTimer(); });
+
+show(0); resetTimer();
+
+/* CO2 calculator */
+const PRICE_PER_TREE = 10, CO2_KG = 95, COAST_M2 = 4.75;
+const range = document.getElementById('treeRange');
+const choices = document.querySelectorAll('#treeChoices button');
+
+function updateCalc(v){
+  document.getElementById('calcTrees').textContent = fmt(v);
+  document.getElementById('calcPrice').textContent = fmt(v * PRICE_PER_TREE) + ' kr';
+  document.getElementById('calcCo2').textContent = (v * CO2_KG / 1000).toLocaleString('da-DK', {maximumFractionDigits:1}) + ' ton';
+  document.getElementById('calcCoast').textContent = fmt(Math.round(v * COAST_M2)) + ' m²';
+  choices.forEach(b => b.classList.toggle('sel', +b.dataset.v === v));
+}
+range.addEventListener('input', () => updateCalc(+range.value));
+choices.forEach(b => b.addEventListener('click', () => { range.value = b.dataset.v; updateCalc(+b.dataset.v); }));
+updateCalc(300);
+
+/* Partner marquee: duplicate for seamless loop */
+const track = document.getElementById('marqueeTrack');
+track.innerHTML += track.innerHTML;
+</script>
+</body>
+</html>
